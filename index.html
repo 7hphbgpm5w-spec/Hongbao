@@ -14,7 +14,6 @@
     };
     document.head.appendChild(s);
   </script>
-
   <style>
     body { font-family: sans-serif; padding: 20px; max-width: 400px; margin: auto; }
     input, button { width: 100%; padding: 12px; margin: 8px 0; box-sizing: border-box; font-size: 16px; border: 1px solid #ccc; border-radius: 6px; }
@@ -31,10 +30,6 @@
   <button onclick="sendPrank()">選擇聊天室並發送</button>
 
   <script>
-    liff.init({ liffId: '2013197071-6pDAVsHf' })
-      .then(() => { document.getElementById('status').innerText = '✅ 連線成功，可以發送！'; })
-      .catch(e => { document.getElementById('status').innerText = '❌ 初始化失敗：' + e.message; });
-
     function sendPrank() {
       const sender = document.getElementById("sender").value || "朋";
       const count = document.getElementById("count").value || "10";
