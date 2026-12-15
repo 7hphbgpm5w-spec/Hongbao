@@ -7,19 +7,26 @@
   <script>
     const s = document.createElement('script');
     s.src = 'https://' + 'static.line-scdn.net/liff/edge/2/sdk.js';
-    s.onload = () => liff.init({ liffId: '2013197071-6pDAVsHf' }).catch(e => alert('初始化失敗:' + e));
+    s.onload = () => {
+      liff.init({ liffId: '2013197071-6pDAVsHf' })
+        .then(() => { document.getElementById('status').innerText = '✅ 準備完成，可以發送！'; })
+        .catch(e => { document.getElementById('status').innerText = '❌ 初始化失敗：' + e; });
+    };
+    s.onerror = () => { document.getElementById('status').innerText = '❌ SDK 載入失敗'; };
     document.head.appendChild(s);
   </script>
   <style>
     body { font-family: sans-serif; padding: 20px; max-width: 400px; margin: auto; }
     input, button { width: 100%; padding: 12px; margin: 8px 0; box-sizing: border-box; font-size: 16px; border: 1px solid #ccc; border-radius: 6px; }
     button { background: #06C755; color: white; border: none; font-weight: bold; }
+    #status { font-size: 15px; font-weight: bold; color: #06C755; margin-bottom: 10px; }
   </style>
 </head>
 <body>
   <h3>🧧 假紅包整人產生器</h3>
-  <input id="sender" placeholder="發送者名稱" value="Yu">
-  <input id="count" type="number" placeholder="紅包數量" value="58">
+  <div id="status">⏳ 正在連線 LINE...</div>
+  <input id="sender" placeholder="發送者名稱" value="朋">
+  <input id="count" type="number" placeholder="紅包數量" value="10">
   <input id="prankText" placeholder="點擊後自動發送的文字" value="我超笨 活該被騙 笑死">
   <input id="imgUrl" placeholder="紅包封面圖片網址">
   <button onclick="sendPrank()">選擇聊天室並發送</button>
@@ -29,9 +36,9 @@
     document.getElementById('imgUrl').value = defaultImg;
 
     function sendPrank() {
-      if (typeof liff === 'undefined') { alert('程式載入中，請等兩秒再按一次！'); return; }
-      const sender = document.getElementById("sender").value || "Yu";
-      const count = document.getElementById("count").value || "58";
+      if (typeof liff === 'undefined') { alert('尚未連線完成，請稍候'); return; }
+      const sender = document.getElementById("sender").value || "朋";
+      const count = document.getElementById("count").value || "10";
       const text = document.getElementById("prankText").value || "我超笨 活該被騙 笑死";
       const imgUrl = document.getElementById("imgUrl").value || defaultImg;
 
@@ -70,7 +77,7 @@
             action: { type: "message", label: "action", text: text }
           }
         }
-      }]).then(() => liff.closeWindow()).catch(err => alert("發送取消或失敗：" + err));
+      }]).then(() => liff.closeWindow()).catch(err => alert("發送錯誤：" + err));
     }
   </script>
 </body>
