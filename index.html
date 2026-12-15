@@ -4,21 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>假紅包產生器</title>
-  <script>
-    const s = document.createElement('script');
-    s.src = 'https://' + 'static.line-scdn.net/liff/edge/2/sdk.js';
-    s.onload = () => {
-      liff.init({ liffId: '2013197071-6pDAVsHf' })
-        .then(() => { document.getElementById('status').innerText = '✅ 準備完成，可以發送！'; })
-        .catch(e => { document.getElementById('status').innerText = '❌ 初始化失敗：' + e; });
-    };
-    document.head.appendChild(s);
-  </script>
+  <script src="https://line-scdn.net"></script>
   <style>
     body { font-family: sans-serif; padding: 20px; max-width: 400px; margin: auto; }
     input, button { width: 100%; padding: 12px; margin: 8px 0; box-sizing: border-box; font-size: 16px; border: 1px solid #ccc; border-radius: 6px; }
     button { background: #06C755; color: white; border: none; font-weight: bold; }
-    #status { font-size: 15px; font-weight: bold; color: #06C755; margin-bottom: 10px; }
+    #status { font-size: 15px; font-weight: bold; color: #D93829; margin-bottom: 10px; }
   </style>
 </head>
 <body>
@@ -30,15 +21,18 @@
   <button onclick="sendPrank()">選擇聊天室並發送</button>
 
   <script>
+    liff.init({ liffId: '2013197071-6pDAVsHf' })
+      .then(() => { document.getElementById('status').innerText = '✅ 連線成功，可以發送！'; })
+      .catch(e => { document.getElementById('status').innerText = '❌ 初始化失敗：' + e.message; });
+
     function sendPrank() {
-      if (typeof liff === 'undefined') { alert('尚未連線完成，請稍候'); return; }
       const sender = document.getElementById("sender").value || "朋";
       const count = document.getElementById("count").value || "10";
       const text = document.getElementById("prankText").value || "我超笨 活該被騙 笑死";
 
       liff.shareTargetPicker([{
         type: "flex",
-        altText: `${sender} 發了紅包到聊天室`,
+        altText: sender + " 發了紅包到聊天室",
         contents: {
           type: "bubble",
           size: "kilo",
@@ -50,31 +44,34 @@
             contents: [
               { type: "text", text: "🧧", size: "3xl", align: "center" },
               { type: "text", text: "恭喜發財・大吉大利", color: "#FFE599", size: "sm", weight: "bold", align: "center", margin: "sm" }
-            ],
-            action: { type: "message", label: "action", text: text }
+            ]
           },
           body: {
             type: "box",
             layout: "vertical",
-            spacing: "sm",
             contents: [
-              { type: "text", text: "LINE Pay 紅包", weight: "bold", size: "md", color: "#111111" },
-              { type: "text", text: `${sender} 發了 ${count} 個紅包到聊天室。先搶先...`, size: "xs", color: "#666666", wrap: true },
-              { type: "separator", margin: "md" },
-              { type: "button", style: "link", height: "sm", action: { type: "message", label: "查看紅包狀態", text: text } }
+              { type: "text", text: "LINE Pay 紅包", weight: "bold", size: "md" },
+              { type: "text", text: sender + " 發了 " + count + " 個紅包到聊天室。先搶先...", size: "xs", color: "#666666", wrap: true, margin: "sm" }
             ]
           },
           footer: {
             type: "box",
-            layout: "horizontal",
+            layout: "vertical",
+            spacing: "sm",
             contents: [
-              { type: "text", text: "🧧 紅包", size: "xxs", color: "#888888", flex: 1 },
-              { type: "text", text: ">", size: "xxs", color: "#888888", align: "end" }
-            ],
-            action: { type: "message", label: "action", text: text }
+              { type: "button", style: "link", height: "sm", action: { type: "message", label: "查看紅包狀態", text: text } }
+            ]
           }
         }
-      }]).then(() => liff.closeWindow()).catch(err => alert("發送錯誤：" + err));
+      }]).then((res) => {
+        if (res) {
+          alert("✅ 成功送出！");
+        } else {
+          alert("⚠️ 已取消送出");
+        }
+      }).catch(err => {
+        alert("❌ 錯誤：" + err.code + " / " + err.message);
+      });
     }
   </script>
 </body>
