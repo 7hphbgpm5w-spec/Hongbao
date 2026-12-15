@@ -12,7 +12,6 @@
         .then(() => { document.getElementById('status').innerText = '✅ 準備完成，可以發送！'; })
         .catch(e => { document.getElementById('status').innerText = '❌ 初始化失敗：' + e; });
     };
-    s.onerror = () => { document.getElementById('status').innerText = '❌ SDK 載入失敗'; };
     document.head.appendChild(s);
   </script>
   <style>
@@ -28,20 +27,14 @@
   <input id="sender" placeholder="發送者名稱" value="朋">
   <input id="count" type="number" placeholder="紅包數量" value="10">
   <input id="prankText" placeholder="點擊後自動發送的文字" value="我超笨 活該被騙 笑死">
-  <input id="imgUrl" placeholder="紅包封面圖片網址">
   <button onclick="sendPrank()">選擇聊天室並發送</button>
 
   <script>
-    const defaultImg = 'https://' + 'https://unsplash.com';
-
-    document.getElementById('imgUrl').value = defaultImg;
-
     function sendPrank() {
       if (typeof liff === 'undefined') { alert('尚未連線完成，請稍候'); return; }
       const sender = document.getElementById("sender").value || "朋";
       const count = document.getElementById("count").value || "10";
       const text = document.getElementById("prankText").value || "我超笨 活該被騙 笑死";
-      const imgUrl = document.getElementById("imgUrl").value || defaultImg;
 
       liff.shareTargetPicker([{
         type: "flex",
@@ -49,12 +42,15 @@
         contents: {
           type: "bubble",
           size: "kilo",
-          hero: {
-            type: "image",
-            url: imgUrl,
-            size: "full",
-            aspectRatio: "1.5:1",
-            aspectMode: "cover",
+          header: {
+            type: "box",
+            layout: "vertical",
+            backgroundColor: "#D93829",
+            paddingAll: "20px",
+            contents: [
+              { type: "text", text: "🧧", size: "3xl", align: "center" },
+              { type: "text", text: "恭喜發財・大吉大利", color: "#FFE599", size: "sm", weight: "bold", align: "center", margin: "sm" }
+            ],
             action: { type: "message", label: "action", text: text }
           },
           body: {
