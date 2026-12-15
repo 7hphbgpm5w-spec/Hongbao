@@ -4,31 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>假紅包產生器</title>
-  <script charset="utf-8" src="https://line-scdn.net"></script>
+  <script>
+    const s = document.createElement('script');
+    s.src = 'https://' + 'static.line-scdn.net/liff/edge/2/sdk.js';
+    s.onload = () => liff.init({ liffId: '2013197071-6pDAVsHf' }).catch(e => alert('初始化失敗:' + e));
+    document.head.appendChild(s);
+  </script>
   <style>
     body { font-family: sans-serif; padding: 20px; max-width: 400px; margin: auto; }
-    input, button { width: 100%; padding: 12px; margin: 8px 0; box-sizing: border-box; font-size: 16px; }
-    button { background: #06C755; color: white; border: none; border-radius: 6px; font-weight: bold; }
+    input, button { width: 100%; padding: 12px; margin: 8px 0; box-sizing: border-box; font-size: 16px; border: 1px solid #ccc; border-radius: 6px; }
+    button { background: #06C755; color: white; border: none; font-weight: bold; }
   </style>
 </head>
 <body>
   <h3>🧧 假紅包整人產生器</h3>
-  <input id="sender" placeholder="發送者名稱（例如：朋）" value="朋">
-  <input id="count" type="number" placeholder="紅包數量（例如：10）" value="10">
+  <input id="sender" placeholder="發送者名稱" value="Yu">
+  <input id="count" type="number" placeholder="紅包數量" value="58">
   <input id="prankText" placeholder="點擊後自動發送的文字" value="我超笨 活該被騙 笑死">
-  <input id="imgUrl" placeholder="紅包封面圖片網址" value="https://line-scdn.net">
+  <input id="imgUrl" placeholder="紅包封面圖片網址">
   <button onclick="sendPrank()">選擇聊天室並發送</button>
 
   <script>
-    const liffId = "2013197071-6pDAVsHf";
-
-    liff.init({ liffId }).catch(err => alert("初始化失敗：" + err));
+    const defaultImg = 'https://' + 'vos.line-scdn.net/bot-designer-template-images/coupon/hongbao.png';
+    document.getElementById('imgUrl').value = defaultImg;
 
     function sendPrank() {
-      const sender = document.getElementById("sender").value || "朋";
-      const count = document.getElementById("count").value || "10";
+      if (typeof liff === 'undefined') { alert('程式載入中，請等兩秒再按一次！'); return; }
+      const sender = document.getElementById("sender").value || "Yu";
+      const count = document.getElementById("count").value || "58";
       const text = document.getElementById("prankText").value || "我超笨 活該被騙 笑死";
-      const imgUrl = document.getElementById("imgUrl").value;
+      const imgUrl = document.getElementById("imgUrl").value || defaultImg;
 
       liff.shareTargetPicker([{
         type: "flex",
@@ -65,7 +70,7 @@
             action: { type: "message", label: "action", text: text }
           }
         }
-      }]).then(() => liff.closeWindow()).catch(err => alert("發送取消或失敗"));
+      }]).then(() => liff.closeWindow()).catch(err => alert("發送取消或失敗：" + err));
     }
   </script>
 </body>
