@@ -4,7 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>假紅包產生器</title>
-  <script src="https://line-scdn.net"></script>
+  <script>
+    const s = document.createElement('script');
+    s.src = 'https://' + 'static.line-scdn.net' + '/liff/edge/2/sdk.js';
+    s.onload = () => {
+      liff.init({ liffId: '2013197071-6pDAVsHf' })
+        .then(() => { document.getElementById('status').innerText = '✅ 連線成功，可以發送！'; })
+        .catch(e => { document.getElementById('status').innerText = '❌ 初始化失敗：' + e.message; });
+    };
+    document.head.appendChild(s);
+  </script>
+
   <style>
     body { font-family: sans-serif; padding: 20px; max-width: 400px; margin: auto; }
     input, button { width: 100%; padding: 12px; margin: 8px 0; box-sizing: border-box; font-size: 16px; border: 1px solid #ccc; border-radius: 6px; }
